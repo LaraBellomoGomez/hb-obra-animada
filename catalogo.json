@@ -1,0 +1,306 @@
+{
+ "cajas-de-herramientas": {
+  "titulo": "Cajas de herramientas",
+  "modelos": [
+   [
+    "Caja baby chica",
+    "300 x 110 x 80 mm"
+   ],
+   [
+    "Caja baby grande",
+    "380 x 110 x 80 mm"
+   ],
+   [
+    "Caja N° 1",
+    "250 x 170 x 110 mm"
+   ],
+   [
+    "Caja N° 2",
+    "330 x 140 x 130 mm"
+   ],
+   [
+    "Caja N° 3",
+    "390 x 140 x 130 mm"
+   ],
+   [
+    "Caja N° 4",
+    "400 x 170 x 140 mm"
+   ],
+   [
+    "Caja N° 5",
+    "500 x 170 x 140 mm"
+   ],
+   [
+    "Caja N° 6",
+    "450 x 220 x 200 mm"
+   ],
+   [
+    "Caja N° 7",
+    "500 x 240 x 200 mm"
+   ],
+   [
+    "Caja N° 8",
+    "330 x 200 x 270 mm · tipo fuelle"
+   ],
+   [
+    "Caja N° 9",
+    "390 x 200 x 270 mm · tipo fuelle"
+   ],
+   [
+    "Caja N° 10",
+    "400 x 170 x 160 mm"
+   ],
+   [
+    "Caja N° 11",
+    "420 x 200 x 270 mm · tipo fuelle"
+   ],
+   [
+    "Caja N° 12",
+    "460 x 200 x 270 mm · tipo fuelle"
+   ],
+   [
+    "Caja N° 14",
+    "360 x 170 x 200 mm"
+   ],
+   [
+    "Caja N° 16",
+    "360 x 170 x 270 mm · cajón desmontable"
+   ],
+   [
+    "Caja N° 17",
+    "460 x 170 x 200 mm"
+   ],
+   [
+    "Caja N° 19",
+    "550 x 250 x 270 mm"
+   ],
+   [
+    "Caja N° 23",
+    "360 x 170 x 140 mm"
+   ]
+  ]
+ },
+ "hormigoneras": {
+  "titulo": "Hormigoneras",
+  "modelos": [
+   [
+    "Hormigonera 120 L",
+    "Motor 3/4 HP. Rueda compacta plástica."
+   ],
+   [
+    "Hormigonera 130 L",
+    "Motor 3/4 HP, tambor de chapa reforzada."
+   ],
+   [
+    "Hormigonera 130 L Mech",
+    "Versión con motor Mech de 3/4 HP."
+   ],
+   [
+    "Hormigonera 150 L",
+    "Motor de 1 HP y bancada de caño estructural."
+   ],
+   [
+    "Hormigonera 130 L neumática",
+    "Ruedas neumáticas para traslado en obra."
+   ],
+   [
+    "Hormigonera 130 L neumática Mech",
+    "Neumática con motor Mech."
+   ],
+   [
+    "Hormigonera 150 L neumática",
+    "Neumática con motor de 1 HP."
+   ],
+   [
+    "Rueda compacta de hormigonera",
+    "Repuesto original de rueda compacta."
+   ],
+   [
+    "Rueda neumática de hormigonera",
+    "Repuesto original de rueda neumática."
+   ]
+  ]
+ },
+ "carretillas": {
+  "titulo": "Carretillas",
+  "modelos": [
+   [
+    "Carretilla 60 L",
+    "Chapa 20 con rueda plástica."
+   ],
+   [
+    "Carretilla 60 L compacta",
+    "Chapa 20 con rueda compacta."
+   ],
+   [
+    "Carretilla 80 L compacta",
+    "Chapa 18 con rueda compacta."
+   ],
+   [
+    "Carretilla 100 L compacta",
+    "Chapa 16 con rueda compacta."
+   ],
+   [
+    "Carretilla 60 L neumática",
+    "Chapa 20 con rueda neumática."
+   ],
+   [
+    "Carretilla 80 L neumática",
+    "Chapa 18 con rueda neumática."
+   ],
+   [
+    "Carretilla 100 L neumática",
+    "Chapa 16 con rueda neumática."
+   ],
+   [
+    "Carretilla plástica 90 L",
+    "Batea plástica con rueda compacta."
+   ],
+   [
+    "Carretilla plástica 90 L neumática",
+    "Batea plástica con rueda neumática."
+   ],
+   [
+    "Carretilla 100 L rebatible",
+    "Batea rebatible con rueda compacta."
+   ],
+   [
+    "Carretilla 100 L rebatible neumática",
+    "Batea rebatible con rueda neumática."
+   ],
+   [
+    "Batea plástica",
+    "Batea de repuesto para carretilla plástica."
+   ],
+   [
+    "Rueda plástica de carretilla 60 L",
+    "Repuesto de rueda plástica."
+   ],
+   [
+    "Rueda compacta 80 y 100 L",
+    "Diámetro 340 mm, pisada 6 cm."
+   ],
+   [
+    "Rueda neumática Ø 360",
+    "Repuesto de rueda neumática."
+   ]
+  ]
+ },
+ "porta-bultos": {
+  "titulo": "Porta bultos",
+  "modelos": [
+   [
+    "Porta bulto común",
+    "Alto 1,20 m con zapata plana."
+   ],
+   [
+    "Porta bulto reforzado",
+    "Alto 1,20 m, mayor sección de caño."
+   ],
+   [
+    "Porta bulto cerrado común",
+    "Alto 1,30 m con manija cerrada."
+   ],
+   [
+    "Porta bulto cerrado reforzado",
+    "Alto 1,30 m, cerrado y reforzado."
+   ],
+   [
+    "Porta bulto común neumático",
+    "Versión común con rueda neumática."
+   ],
+   [
+    "Porta bulto reforzado neumático",
+    "Reforzado con rueda neumática."
+   ],
+   [
+    "Porta bulto cerrado común neumático",
+    "Cerrado común con rueda neumática."
+   ],
+   [
+    "Porta bulto cerrado reforzado neumático",
+    "Cerrado reforzado con rueda neumática."
+   ],
+   [
+    "Rueda compacta 175",
+    "Repuesto de rueda compacta."
+   ],
+   [
+    "Rueda compacta 200",
+    "Repuesto de rueda compacta."
+   ],
+   [
+    "Rueda neumática Ø 200",
+    "Repuesto de rueda neumática."
+   ]
+  ]
+ },
+ "escaleras": {
+  "titulo": "Escaleras",
+  "modelos": [
+   [
+    "Escalera de 2 escalones",
+    "Estructura metálica de 2 escalones con peldaños antideslizantes."
+   ],
+   [
+    "Escalera de 3 escalones",
+    "Estructura metálica de 3 escalones con peldaños antideslizantes."
+   ],
+   [
+    "Escalera de 4 escalones",
+    "Estructura metálica de 4 escalones con peldaños antideslizantes."
+   ],
+   [
+    "Escalera de 5 escalones",
+    "Estructura metálica de 5 escalones con peldaños antideslizantes."
+   ],
+   [
+    "Escalera de 6 escalones",
+    "Estructura metálica de 6 escalones con peldaños antideslizantes."
+   ]
+  ]
+ },
+ "palas": {
+  "titulo": "Palas",
+  "modelos": [
+   [
+    "Pala punta y ancha",
+    "Estampada, con empuñadura de hierro."
+   ]
+  ]
+ },
+ "andamios": {
+  "titulo": "Andamios",
+  "modelos": [
+   [
+    "Andamio común",
+    "Alto 1,80 x ancho 1,30 x largo 2,50 m. Caño 2\"."
+   ],
+   [
+    "Andamio de pasillo",
+    "Alto 1,80 x ancho 0,90 x largo 2,50 m. Caño 2\"."
+   ],
+   [
+    "Tablones",
+    "Medida 2,50 m, ancho 30 cm. Sin pintura."
+   ],
+   [
+    "Rueda para andamio con freno",
+    "Giratoria, con freno."
+   ],
+   [
+    "Rueda para andamio sin freno",
+    "Giratoria, sin freno."
+   ]
+  ]
+ },
+ "caballetes": {
+  "titulo": "Caballetes",
+  "modelos": [
+   [
+    "Caballete telescópico",
+    "Altura regulable para obra y taller."
+   ]
+  ]
+ }
+}
