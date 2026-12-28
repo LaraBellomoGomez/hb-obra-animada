@@ -22,7 +22,7 @@ h1,h2{font-size:clamp(39px,min(6.7vw,12vh),124px);line-height:.93;font-weight:85
 .puntos i{flex:none;width:44px;height:44px;display:grid;place-items:center}.puntos i::before{content:"";width:20px;height:20px;border-radius:50%;background:#c40f17;border:4px solid #fff;box-sizing:border-box;box-shadow:0 0 0 1px #0004;transition:transform .2s}
 .puntos span{background:#fff;padding:8px 13px 9px;font-weight:550;font-size:15px;line-height:1.2;transition:background .2s,color .2s}.puntos b{display:block;font-size:17px;font-weight:800;font-stretch:106%;letter-spacing:-.01em}
 .puntos em{font-style:normal}.puntos .izq button{left:auto;right:-22px;flex-direction:row-reverse}
-.puntos button:active span{background:#c40f17;color:#fff}@media(hover:hover){.puntos button:hover span{background:#c40f17;color:#fff}.puntos button:hover i::before{transform:scale(1.3)}}
+.puntos .mas span{background:#c40f17;color:#fff}.puntos .mas i::before{background:#fff;border-color:#c40f17}.puntos button:active span{background:#c40f17;color:#fff}@media(hover:hover){.puntos button:hover span{background:#c40f17;color:#fff}.puntos .mas:hover span{background:#fff;color:#c40f17}.puntos button:hover i::before{transform:scale(1.3)}}
 .puntos button:focus-visible,dialog :focus-visible{outline:3px solid #fff;outline-offset:3px}dialog :focus-visible{outline-color:#c40f17}
 dialog{border:0;padding:0;background:#fff;color:#141617;width:min(560px,100%);max-width:none;height:100%;max-height:none;margin:0 0 0 auto;overscroll-behavior:contain}dialog::backdrop{background:#0b0d0eb3}
 dialog[open]{display:flex;flex-direction:column}dialog header{display:flex;align-items:start;gap:16px;padding:28px 28px 18px}dialog h2{font-size:clamp(28px,3vw,38px);line-height:1;letter-spacing:-.03em;font-stretch:112%;flex:1}
@@ -30,10 +30,10 @@ dialog header button{font:inherit;font-weight:700;font-size:16px;min-height:44px
 dialog ul{list-style:none;padding:0 28px;flex:1;overflow:auto}dialog li{padding:14px 0;border-top:1px solid #1416171f}dialog li b{display:block;font-size:18px;font-weight:750}dialog li span{font-size:16px;color:#4a4f52;line-height:1.4}
 dialog .boton{color:#fff;margin:18px 28px 28px;text-align:center}
 html.abierto{overflow:hidden}
-@media(max-width:760px),(max-aspect-ratio:1/1){.barra span{display:none}.velo{background:linear-gradient(#0f1112 0,#0f1112 calc(100% - var(--alto,60%) - 1px),#0f111200 calc(100% - var(--alto,60%) + 110px))}.texto{top:12.5%}.texto p{margin:.8em 0 1em}.boton{padding:15px 20px}.dos{gap:10px}.ficha{bottom:auto;top:calc(12.5% + 158px);padding:10px 14px;grid-template-columns:92px 1fr}.ficha img{width:92px}.ficha b{font-size:20px}.ficha span,.ficha a{font-size:16px}.baja{display:none}.puntos em{display:none}.velo3{background:none}#t3{top:12.5%}#t3 p{display:block;margin:.7em 0 0;font-size:17px}}
+@media(max-width:760px),(max-aspect-ratio:1/1){.barra span{display:none}.velo{background:linear-gradient(#0f1112 0,#0f1112 calc(100% - var(--alto,60%) - 1px),#0f111200 calc(100% - var(--alto,60%) + 110px))}.texto{top:12.5%}.texto p{margin:.8em 0 1em}.boton{padding:15px 20px}.dos{gap:10px}.ficha{bottom:auto;top:calc(12.5% + 158px);padding:10px 14px;grid-template-columns:92px 1fr}.ficha img{width:92px}.ficha b{font-size:20px}.ficha span,.ficha a{font-size:16px}.baja{display:none}.puntos em{display:none}.velo3{background:none}#t3{top:12.5%}#t3 p{display:block;margin:.7em 0 0;font-size:17px}.puntos .mas i{visibility:hidden}}@media(min-aspect-ratio:19/10){#t3 h2{zoom:.88}}
 @media(max-width:760px) and (max-height:720px){.barra img{width:58px}.barra .boton{padding:10px 16px}.ficha{grid-template-columns:1fr;gap:2px}.ficha img,.ficha span{display:none}.boton{padding:12px 15px;font-size:16px}}
 @media(min-width:600px) and (max-aspect-ratio:1/1){.ficha{top:calc(12.5% + 235px)}}
-@media(prefers-reduced-motion:reduce) and (max-width:760px),(prefers-reduced-motion:reduce) and (max-aspect-ratio:1/1){.puntos{inset:auto 20px 4%;display:grid;grid-template-columns:1fr 1fr;gap:6px}.puntos i{display:none}.puntos li{position:static;transform:none!important;visibility:inherit!important}.puntos button,.puntos .izq button{position:static;width:100%;flex-direction:row}.puntos span{flex:1}}
+@media(prefers-reduced-motion:reduce) and (max-width:760px),(prefers-reduced-motion:reduce) and (max-aspect-ratio:1/1){.puntos{inset:auto 20px 4%;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}.puntos i{display:none}.puntos b{font-size:14px;letter-spacing:-.02em}.puntos span{padding:9px 9px 10px}.puntos li{position:static;transform:none!important;visibility:inherit!important}.puntos button,.puntos .izq button{position:static;width:100%;flex-direction:row}.puntos span{flex:1}}
 @media(prefers-reduced-motion:reduce){.viaje{height:300vh}.baja::after{animation:none}}
 </style></head><body>
 <main class="viaje" id="viaje"><div class="pantalla"><canvas id="c" role="img" aria-label="Un trabajador llega a la obra empujando una carretilla verde HB, la apoya y la carga con arena usando una pala. La cámara retrocede y aparece una compañera empujando una hormigonera, rodeada de productos HB."></canvas><div class="velo" id="v1"></div><div class="velo velo3" id="v3"></div>
@@ -50,7 +50,7 @@ html.abierto{overflow:hidden}
 const A=170,B=210,N=240,c=document.getElementById('c'),x=c.getContext('2d'),im=Array(N),$=i=>document.getElementById(i)
 const quieto=matchMedia('(prefers-reduced-motion:reduce)').matches,lim=(v,a=0,b=1)=>Math.min(b,Math.max(a,v)),tramo=(p,a,b)=>{const t=lim((p-a)/(b-a));return t*t*(3-2*t)}
 let W,H,meta=0,act=0,hecho=-1
-const carga=i=>new Promise(r=>{const m=new Image;m.onload=()=>{m.decode().catch(()=>{}).then(()=>{im[i]=m;hecho=-1;r()})};m.onerror=r;m.src='c/'+String(i).padStart(3,'0')+'.webp?v=10'})
+const carga=i=>new Promise(r=>{const m=new Image;m.onload=()=>{m.decode().catch(()=>{}).then(()=>{im[i]=m;hecho=-1;r()})};m.onerror=r;m.src='c/'+String(i).padStart(3,'0')+'.webp?v=12'})
 function medir(){const d=Math.min(devicePixelRatio||1,2);W=c.clientWidth;H=c.clientHeight;c.width=W*d;c.height=H*d;x.setTransform(d,0,0,d,0,0);x.imageSmoothingQuality='high';hecho=-1}
 function cerca(i){for(let d=0;d<N;d++){if(im[i-d])return i-d;if(im[i+d])return i+d}return -1}
 const angosto=()=>W<=760||W/H<1
@@ -60,15 +60,16 @@ function pinta(i,s){i=cerca(i);if(i<0)return;const ang=angosto(),v=lim((i-A+1)/(
  let e,w,h
  if(ang){const e1=Math.max(W/1280,Math.min(Math.max(W/(1280*(W>600?.68:.5)),H*.5/720),(H-300)/720)),e2=quieto&&fin?Math.min(W/1280,(H-qy()-290)/720):Math.max(W/1280,Math.min(H*.64,H-210)/720);e=quieto?(fin?e2:e1):e1+(e2-e1)*v
   w=1280*e;h=720*e;c.parentElement.style.setProperty('--alto',(fin&&quieto?H-qy()+20:h)+'px');const o1=lim(W/2-w*.68,W-w,0),o2=(W-w)*pan;ox=o1+(o2-o1)*v;if(fin&&quieto)ox=(W-w)/2;oy=fin&&quieto?qy():H-h;x.fillStyle='#0f1112';x.fillRect(0,0,W,H)}
- else{e=Math.max(W/1280,H/720);w=1280*e;h=720*e;ox=lim(W/2-w*(.68-.18*v),W-w,0);oy=(H-h)*.6;if(fin&&!quieto&&w-W>90)ox+=((W-w)*pan-ox)*v}
+ else{e=Math.max(W/1280,H/720);w=1280*e;h=720*e;ox=lim(W/2-w*(.68-.18*v),W-w,0);oy=(H-h)*(.6+.32*v);if(fin&&!quieto&&w-W>90)ox+=((W-w)*pan-ox)*v}
  x.drawImage(im[i],ox,oy,w,h);ex=e;if(i>B-9)ubica()}
 // productos de la escena 3: lugar del punto en el cuadro de 1280 x 720 (los dos últimos números, en el celular)
-const PRODS=[['andamios','Andamios',108,318,108,300],['porta-bultos','Porta bultos',124,560,124,526],['escaleras','Escaleras',300,402,322,408],['hormigoneras','Hormigoneras',640,362,612,372],['cajas-de-herramientas','Cajas de herramientas',446,650,505,645],['carretillas','Carretillas',1000,436,1010,440],['caballetes','Caballetes',1026,565,1026,572]]
+const PRODS=[['andamios','Andamios',108,340,108,300],['porta-bultos','Porta bultos',81,600,81,540],['escaleras','Escaleras',300,402,322,408],['hormigoneras','Hormigoneras',640,362,612,372],['cajas-de-herramientas','Cajas de herramientas',446,650,505,645],['carretillas','Carretillas',1000,436,1010,440],['caballetes','Caballetes',1090,514,1072,543],['mas','Y más productos',868,262,868,262]]
 const IZQ=['escaleras','cajas-de-herramientas','carretillas']
 let CAT={}
 function ubica(){const ang=angosto(),k=ang?4:2,puestos=[],lis=[...$('puntos').children]
  const orden=lis.map((li,j)=>({li,m:PRODS[j],q:ox+PRODS[j][k]*ex,y:oy+PRODS[j][k+1]*ex}));if(ang)orden.sort((a,b)=>Math.abs(a.q-W/2)-Math.abs(b.q-W/2))
- for(const {li,m,q,y} of orden){const an=li.firstChild.offsetWidth-14,pre=!ang&&IZQ.includes(m[0]);let va=null
+ for(const {li,m,q,y} of orden){if(ang&&m[0]==='mas'){const z=$('t3');li.className='';li.style.transform=`translate(${z.offsetLeft-22}px,${z.offsetTop+z.offsetHeight+34}px)`;li.style.visibility='';continue}
+  const an=li.firstChild.offsetWidth-14,pre=!ang&&IZQ.includes(m[0]);let va=null
   for(const izq of pre?[1,0]:[0,1]){const l=izq?q-an:q-14,r=izq?q+14:q+an;if(l<0||r>W)continue;if(ang&&puestos.some(p=>l<p[1]+4&&r>p[0]-4&&Math.abs(y-p[2])<50))continue;va=izq;puestos.push([l,r,y]);break}
   li.className=va?'izq':'';li.style.transform=`translate(${q}px,${y}px)`;li.style.visibility=va===null?'hidden':''}}
 const pon=(id,o,y=0)=>{const s=$(id).style;s.opacity=o;s.transform=`translateY(${y}px)`;s.visibility=o<.01?'hidden':'visible'}
@@ -83,9 +84,9 @@ addEventListener('resize',medir);medir()
 document.querySelectorAll('[data-ver]').forEach(a=>{a.onclick=e=>{e.preventDefault();const v=$('viaje');scrollTo({top:(v.offsetHeight-innerHeight)*(angosto()?.88:.95),behavior:quieto?'auto':'smooth'})}})
 const dlg=$('modelos'),cuantos=n=>n+(n===1?' modelo':' modelos')
 function abre(cat){const m=CAT[cat];$('mt').textContent=m.titulo;dlg.querySelector('ul').replaceChildren(...m.modelos.map(([n,d])=>{const li=document.createElement('li'),b=document.createElement('b'),s=document.createElement('span');b.textContent=n;s.textContent=d;li.append(b,s);return li}))
- dlg.querySelector('a').href='https://wa.me/5491166078111?text='+encodeURIComponent(`Hola, quiero cotizar ${m.titulo.toLowerCase()} para mi ferretería.`);dlg.showModal();dlg.querySelector('ul').scrollTop=0;document.documentElement.classList.add('abierto')}
+ dlg.querySelector('a').href='https://wa.me/5491166078111?text='+encodeURIComponent(`Hola, quiero cotizar ${cat==='mas'?'otros productos':m.titulo.toLowerCase()} para mi ferretería.`);dlg.showModal();dlg.querySelector('ul').scrollTop=0;document.documentElement.classList.add('abierto')}
 dlg.onclose=()=>document.documentElement.classList.remove('abierto');dlg.querySelector('button').onclick=()=>dlg.close();dlg.onclick=e=>{if(e.target===dlg)dlg.close()}
-fetch('catalogo.json').then(r=>r.json()).then(j=>{CAT=j;$('puntos').append(...PRODS.map(([cat,n])=>{const li=document.createElement('li'),b=document.createElement('button'),i=document.createElement('i'),s=document.createElement('span'),t=document.createElement('b');b.type='button';t.textContent=n;if(cat==='cajas-de-herramientas'){t.textContent='Cajas';const r=document.createElement('em');r.textContent=' de herramientas';t.append(r)}s.append(t,cuantos(j[cat].modelos.length));b.append(i,s);b.onclick=()=>abre(cat);li.append(b);return li}));llave=''})
+fetch('catalogo.json').then(r=>r.json()).then(j=>{CAT=j;$('puntos').append(...PRODS.map(([cat,n])=>{const li=document.createElement('li'),b=document.createElement('button'),i=document.createElement('i'),s=document.createElement('span'),t=document.createElement('b');b.type='button';t.textContent=n;if(cat==='cajas-de-herramientas'){t.textContent='Cajas';const r=document.createElement('em');r.textContent=' de herramientas';t.append(r)}s.append(t,cat==='mas'?'Tocá para verlos':cuantos(j[cat].modelos.length));if(cat==='mas')b.className='mas';b.append(i,s);b.onclick=()=>abre(cat);li.append(b);return li}));llave=''})
 ;(async()=>{await carga(0);paso();const orden=[];for(const s of[16,8,4,2,1])for(let i=0;i<N;i+=s)if(!orden.includes(i)&&i)orden.push(i);if(quieto)orden.splice(0,orden.length,A-1,N-1)
  await Promise.all([...Array(8)].map(async()=>{while(orden.length)await carga(orden.shift())}));window.listo=true})()
 </script></body></html>

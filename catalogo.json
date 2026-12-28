@@ -302,5 +302,74 @@
     "Altura regulable para obra y taller."
    ]
   ]
+ },
+ "mas": {
+  "titulo": "Y más productos",
+  "modelos": [
+   [
+    "Soldadora SM 150",
+    "Monofásica, bobinado de cobre. Regulación 3 puntos, gabinete portátil."
+   ],
+   [
+    "Soldadora SMP 200",
+    "Monofásica, bobinado de cobre. Regulación 6 puntos, gabinete portátil."
+   ],
+   [
+    "Soldadora SMP 250",
+    "Monofásica, bobinado de cobre. Llave lectora de 21 puntos."
+   ],
+   [
+    "Soldadora SMB 250",
+    "Monobifásica 2x220 V / 2x380 V. Bobinado de cobre, 21 puntos."
+   ],
+   [
+    "Soldadora SMB 300",
+    "Monobifásica 2x380 V con ventilación forzada. 21 puntos."
+   ],
+   [
+    "Cargador CB 10",
+    "Carga lenta 20 A, 6-12 V."
+   ],
+   [
+    "Cargador CB 20",
+    "Carga lenta 20 A, 6-12 V."
+   ],
+   [
+    "Cargador CAP 30-300",
+    "Carga 30 A con arrancador portátil de 300 A, 12 V."
+   ],
+   [
+    "Cargador CASCH 100-400",
+    "Tipo carro: carga 100 A y arrancador de 400 A, 12 V."
+   ],
+   [
+    "Soporte para tanque de agua 900",
+    "900 x 900 mm, tanques de 500 a 750 L."
+   ],
+   [
+    "Soporte para tanque de agua 1050",
+    "1050 x 1050 mm, tanques de 750 a 1000 L."
+   ],
+   [
+    "Mesa de servicios 2 estantes",
+    "Estructura metálica con dos estantes."
+   ],
+   [
+    "Mesa de servicios 3 estantes",
+    "Estructura metálica con tres estantes."
+   ],
+   [
+    "Canasto metálico",
+    "Chapa 18."
+   ],
+   [
+    "Balde de albañil",
+    "7 litros en chapa 20."
+   ],
+   [
+    "Pala punta y ancha",
+    "Estampada, con empuñadura de hierro."
+   ]
+  ]
  }
 }
