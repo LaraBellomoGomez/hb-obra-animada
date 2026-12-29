@@ -1,4 +1,5 @@
 <!doctype html><html lang="es-AR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Metalúrgica HB · Herramientas para la obra</title>
+<link rel="preload" href="letra.woff2" as="font" type="font/woff2" crossorigin>
 <style>
 @font-face{font-family:Ar;src:url(letra.woff2);font-weight:100 900;font-stretch:62% 125%;font-display:swap}
 *{box-sizing:border-box;margin:0}html{background:#0f1112}body{font-family:Ar,Arial,sans-serif;color:#fff;-webkit-font-smoothing:antialiased}a{color:inherit}
@@ -67,8 +68,11 @@ html.abierto{overflow:hidden}
 // A = cuadros hasta la carga; de ahí en adelante la cámara retrocede y aparece la compañera
 const A=170,B=210,C=240,N=270,PM=2,c=document.getElementById('c'),x=c.getContext('2d'),im=Array(N),$=i=>document.getElementById(i)
 const quieto=matchMedia('(prefers-reduced-motion:reduce)').matches,lim=(v,a=0,b=1)=>Math.min(b,Math.max(a,v)),tramo=(p,a,b)=>{const t=lim((p-a)/(b-a));return t*t*(3-2*t)}
+// los celulares usan un juego de imágenes más liviano (carpeta a; si el celular es viejo y no lo entiende, la m)
+let DIR=Math.min(screen.width,screen.height)<=500?'a/':'c/'
+const poco=navigator.connection&&(navigator.connection.saveData||/2g|3g/.test(navigator.connection.effectiveType))
 let PW=0,HO=0,W,H,meta=0,act=0,hecho=-1
-const carga=i=>new Promise(r=>{const m=new Image;m.onload=()=>{m.decode().catch(()=>{}).then(()=>{im[i]=m;hecho=-1;r()})};m.onerror=r;m.src='c/'+String(i).padStart(3,'0')+'.webp?v=13'})
+const carga=i=>new Promise(r=>{const m=new Image;m.onload=()=>{m.decode().catch(()=>{}).then(()=>{im[i]=m;hecho=-1;r()})};m.onerror=()=>{if(DIR==='a/'&&!im[0]){DIR='m/';carga(i).then(r)}else r()};m.src=DIR+String(i).padStart(3,'0')+(DIR==='a/'?'.avif':'.webp')+'?v=14'})
 function medir(){const d=Math.min(devicePixelRatio||1,2);W=c.clientWidth;H=c.clientHeight;c.width=W*d;c.height=H*d;x.setTransform(d,0,0,d,0,0);x.imageSmoothingQuality='high';hecho=-1;PW=angosto()?0:$('hoja').offsetWidth;HO=$('suelo').offsetHeight;suelo()}
 function cerca(i){for(let d=0;d<N;d++){if(im[i-d])return i-d;if(im[i+d])return i+d}return -1}
 const angosto=()=>W<=760||W/H<1
@@ -101,7 +105,7 @@ const avance=()=>{const v=$('viaje');return lim(scrollY/(v.offsetHeight-innerHei
 // p va de 0 a 2: hasta 1 la llegada y la carga, hasta 1.5 el encuentro, después el pedido
 const cuadro=p=>p<.985?Math.round(lim(p/.96)*(A-1)):p<1.24?A+Math.round(lim((p-.985)/.255)*(B-1-A)):p<1.5?B-1+Math.round(lim((p-1.24)/.11)*(C-B)):C-1+Math.round(lim((p-1.53)/.33)*(N-C))
 function paso(){meta=avance()*PM;if(quieto){act=[0,1,1.5,2][Math.round(meta*1.5)]}else{act+=(meta-act)*.14;if(Math.abs(meta-act)<.0004)act=meta}
- pinta(cuadro(act),act);letras(act);requestAnimationFrame(paso)}
+ pinta(cuadro(act),act);letras(act);if(meta>1.3)prepara();requestAnimationFrame(paso)}
 document.querySelectorAll('[data-ver]').forEach(a=>{a.onclick=e=>{e.preventDefault();const v=$('viaje');scrollTo({top:(v.offsetHeight-innerHeight)*(quieto?.66:angosto()?.66:.72),behavior:quieto?'auto':'smooth'})}})
 const dlg=$('modelos'),cuantos=n=>n+(n===1?' modelo':' modelos'),el=(t,o={},...h)=>{const e=Object.assign(document.createElement(t),o);e.append(...h);return e}
 const irAlPedido=()=>{const v=$('viaje');scrollTo({top:v.offsetHeight-innerHeight,behavior:quieto?'auto':'smooth'})}
@@ -111,7 +115,10 @@ const TAPA={'cajas-de-herramientas':'caja7',hormigoneras:'hormigonera',carretill
 const P={};let ped=[],listoCat=false
 const cant=k=>(ped.find(z=>z[0]===k)||[k,0])[1]
 function pone(k,n){n=Math.min(999,Math.max(0,n||0));const p=ped.find(z=>z[0]===k);if(!n)ped=ped.filter(z=>z!==p);else if(p)p[1]=n;else ped.push([k,n]);try{localStorage.setItem('pedido-hb',JSON.stringify(ped))}catch{}enlace();suelo()}
-function suelo(){if(!listoCat)return;const S=$('suelo'),X=$('t4'),W=S.offsetWidth,H=S.offsetHeight,ch=angosto(),g=ch?20:44
+// las fotos del pedido se piden recién cuando hacen falta
+let verPed=false
+function prepara(){if(verPed||!listoCat)return;verPed=true;lista();suelo()}
+function suelo(){if(!listoCat||!verPed)return;const S=$('suelo'),X=$('t4'),W=S.offsetWidth,H=S.offsetHeight,ch=angosto(),g=ch?20:44
  // lo pedido que tiene foto; si son menos de tres, completa con productos de muestra para sumar
  let v=ped.map(z=>z[0]).filter(k=>FOTO[k]).slice(-6);for(const k of MUESTRA)if(v.length<3&&!v.includes(k))v.push(k);const or=Object.keys(FOTO);v.sort((a,b)=>or.indexOf(a)-or.indexOf(b))
  const tw=v.reduce((a,k)=>a+FOTO[k][1],0),th=Math.max(...v.map(k=>FOTO[k][2])),e=Math.min((W-2*(ch?22:52)-g*(v.length-1))/tw,(ch?Math.min(H*.45,H*.9-X.offsetTop-X.offsetHeight-38):H*.47)/th);let x=(W-tw*e-g*(v.length-1))/2
@@ -122,7 +129,7 @@ const tx=k=>el('div',{},el('strong',{textContent:k}),el('small',{textContent:P[k
 function canti(k,luego){const n=cant(k);if(!n)return el('button',{className:'sumar',type:'button',textContent:'Sumar',ariaLabel:'Sumar '+k,onclick(){pone(k,1);luego(k,'+')}})
  const b=(t,d,a)=>el('button',{type:'button',textContent:t,ariaLabel:a+' '+k,onclick(){pone(k,n+d);luego(k,t)}});return el('div',{className:'canti'},b('−',-1,'Quitar uno de'),el('input',{value:n,inputMode:'numeric',ariaLabel:'Cantidad de '+k,onchange(){pone(k,parseInt(this.value));luego(k)}}),b('+',1,'Sumar uno de'))}
 const foco=(li,t)=>t&&([...li.querySelectorAll('button')].find(b=>b.textContent===t)||li.querySelector('button'))?.focus({preventScroll:true})
-function lista(k,t){const L=$('lista'),y=L.scrollTop,f=k=>el('li',{className:FOTO[k]?'':'sf'},...(FOTO[k]?[el('img',{src:`p/${FOTO[k][0]}.webp`,alt:''})]:[]),tx(k),canti(k,lista)),q=Object.keys(FOTO).filter(k=>!cant(k))
+function lista(k,t){if(!verPed)return;const L=$('lista'),y=L.scrollTop,f=k=>el('li',{className:FOTO[k]?'':'sf'},...(FOTO[k]?[el('img',{src:`p/${FOTO[k][0]}.webp`,alt:''})]:[]),tx(k),canti(k,lista)),q=Object.keys(FOTO).filter(k=>!cant(k))
  L.replaceChildren(...ped.map(z=>f(z[0])),...(q.length?[el('li',{className:'ti',textContent:ped.length?'Sumá también':'Elegí para empezar'})]:[]),...q.map(f));L.scrollTop=y
  if(k){const li=[...L.children].find(l=>l.querySelector('strong')?.textContent===k);if(li)foco(li,t)}}
 const filas=c=>el('ul',{className:'filas'},...CAT[c].modelos.map(([k])=>{const li=el('li',{className:'sf'},tx(k)),re=(_,t)=>{li.lastChild.replaceWith(canti(k,re));foco(li,t);lista();boton()};li.append(canti(k,re));return li}))
@@ -137,7 +144,11 @@ function enlace(){const f=$('fe').value.trim();$('env').textContent=ped.length?'
 $('fe').oninput=enlace;$('todo').onclick=()=>ve('productos');$('vm').onclick=e=>{e.preventDefault();abre('carretillas')};document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>ve(b.dataset.v));document.querySelectorAll('[data-ped]').forEach(a=>a.onclick=e=>{e.preventDefault();irAlPedido()})
 dlg.onclose=()=>document.documentElement.classList.remove('abierto');dlg.querySelector('header button').onclick=()=>dlg.close();$('vp').onclick=()=>{dlg.close();irAlPedido()};dlg.onclick=e=>{if(e.target===dlg)dlg.close()}
 addEventListener('resize',medir);medir()
-fetch('catalogo.json').then(r=>r.json()).then(j=>{CAT=j;for(const c in TAPA)for(const[n,d]of CAT[c].modelos)P[n]=d;listoCat=true;try{ped=JSON.parse(localStorage.getItem('pedido-hb')||'[]').filter(z=>P[z[0]]&&z[1]>0)}catch{}lista();enlace();suelo();$('puntos').append(...PRODS.map(([cat,n])=>{const li=document.createElement('li'),b=document.createElement('button'),i=document.createElement('i'),s=document.createElement('span'),t=document.createElement('b');b.type='button';t.textContent=n;if(cat==='cajas-de-herramientas'){t.textContent='Cajas';const r=document.createElement('em');r.textContent=' de herramientas';t.append(r)}s.append(t,cat==='mas'?'Tocá para verlos':cuantos(j[cat].modelos.length));if(cat==='mas')b.className='mas';b.append(i,s);b.onclick=()=>abre(cat);li.append(b);return li}));llave=''})
-;(async()=>{await carga(0);paso();const orden=[];for(const s of[16,8,4,2,1])for(let i=0;i<N;i+=s)if(!orden.includes(i)&&i)orden.push(i);if(quieto)orden.splice(0,orden.length,A-1,C-1,N-1)
- await Promise.all([...Array(8)].map(async()=>{while(orden.length)await carga(orden.shift())}));window.listo=true})()
+fetch('catalogo.json').then(r=>r.json()).then(j=>{CAT=j;for(const c in TAPA)for(const[n,d]of CAT[c].modelos)P[n]=d;try{ped=JSON.parse(localStorage.getItem('pedido-hb')||'[]').filter(z=>P[z[0]]&&z[1]>0)}catch{}listoCat=true;enlace();$('puntos').append(...PRODS.map(([cat,n])=>{const li=document.createElement('li'),b=document.createElement('button'),i=document.createElement('i'),s=document.createElement('span'),t=document.createElement('b');b.type='button';t.textContent=n;if(cat==='cajas-de-herramientas'){t.textContent='Cajas';const r=document.createElement('em');r.textContent=' de herramientas';t.append(r)}s.append(t,cat==='mas'?'Tocá para verlos':cuantos(j[cat].modelos.length));if(cat==='mas')b.className='mas';b.append(i,s);b.onclick=()=>abre(cat);li.append(b);return li}));llave=''})
+;(async()=>{await carga(0);paso();if(quieto){await Promise.all([A-1,C-1,N-1].map(carga));prepara();window.listo=true;return}
+ // por vueltas: primero pocos cuadros de toda la escena, después los del medio; en cada vuelta, antes los que están cerca de lo que se mira
+ const pedidos=new Set([0])
+ for(const s of poco?[16,8,4,2]:[16,8,4,2,1]){const v=[];for(let i=0;i<N;i+=s)if(!pedidos.has(i)){pedidos.add(i);v.push(i)}if(s===16)for(const i of[A-1,C-1,N-1])if(!pedidos.has(i)){pedidos.add(i);v.push(i)}
+  await Promise.all([...Array(8)].map(async()=>{while(v.length){const a=cuadro(meta);let k=0,d=1e9;v.forEach((i,n)=>{const e=i<a?(a-i)*2:i-a;if(e<d){d=e;k=n}});await carga(v.splice(k,1)[0])}}));if(s===4)prepara()}
+ prepara();window.listo=true})()
 </script></body></html>
