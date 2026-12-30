@@ -17,7 +17,7 @@ h1,h2{font-size:clamp(39px,min(6.7vw,12vh),124px);line-height:.93;font-weight:85
 .ficha img{width:130px;grid-row:span 3}.ficha b{font-size:26px;font-weight:850;font-stretch:112%;letter-spacing:-.02em}.ficha span{font-size:17px;font-weight:550}.ficha a{font-size:17px;font-weight:750;color:#c40f17;text-underline-offset:5px}
 .baja{position:absolute;left:clamp(20px,3.4vw,49px);bottom:5%;font-weight:650;font-size:17px;z-index:2}.baja::after{content:"";display:inline-block;width:2px;height:26px;background:#fff;margin-left:12px;vertical-align:middle;transform-origin:top;animation:g 1.8s ease-in-out infinite}
 @keyframes g{0%{transform:scaleY(0)}60%,100%{transform:scaleY(1)}}
-#t3{top:15%}#t3 h2{font-size:clamp(39px,min(5.2vw,9.5vh),96px)}#t3 p{display:none}
+#t3{top:15%}#t3 h2{font-size:clamp(39px,min(5.2vw,9.5vh),96px)}#t3 p{display:none}@media(min-width:761px) and (min-aspect-ratio:1/1){#t3{top:13.4%}#t3 h2{font-size:min(4.2vw,8.4vh);white-space:nowrap}#t3 br{display:none}}
 .puntos{position:absolute;inset:0;z-index:2;list-style:none;pointer-events:none}.puntos li{position:absolute;left:0;top:0;will-change:transform}
 .puntos button{position:absolute;left:-22px;top:-22px;display:flex;align-items:center;font:inherit;color:#141617;background:none;border:0;padding:0;cursor:pointer;text-align:left;white-space:nowrap;pointer-events:auto;-webkit-tap-highlight-color:transparent}
 .puntos i{flex:none;width:44px;height:44px;display:grid;place-items:center}.puntos i::before{content:"";width:20px;height:20px;border-radius:50%;background:#c40f17;border:4px solid #fff;box-sizing:border-box;box-shadow:0 0 0 1px #0004;transition:transform .2s}
@@ -65,7 +65,7 @@ li img[src*="p/escalera"]{filter:brightness(.72) contrast(1.25)}
 <div class="texto" id="t5" style="opacity:0;visibility:hidden"><h2>De la fábrica<br>a tu ferretería.</h2><p>Todo en un solo pedido.<br>Te cotizamos por WhatsApp.</p></div>
 <div class="texto" id="t2"><h2>Hechas<br>para cargar.</h2><p>Chapa reforzada, rueda plástica<br>o neumática, de 60 a 100 litros.</p></div>
 <div class="ficha" id="ficha"><img src="carretilla.webp" alt=""><b>Carretillas</b><span>15 modelos para ferreterías</span><a href="#modelos" id="vm">Ver modelos y medidas</a></div>
-<div class="texto" id="t3"><h2>Toda la obra,<br>con HB.</h2><p>Tocá los puntos para ver cada producto.</p></div>
+<div class="texto" id="t3"><h2>Toda la obra, <br>con HB.</h2><p>Tocá los puntos para ver cada producto.</p></div>
 <ul class="puntos" id="puntos"></ul>
 <div class="texto" id="t4"><h2>Armá tu pedido.</h2><p>Elegí productos y cantidades.<br>Te cotizamos por WhatsApp.</p></div><div class="suelo" id="suelo"></div>
 <div class="baja" id="baja">Bajá</div>
@@ -79,7 +79,7 @@ const quieto=matchMedia('(prefers-reduced-motion:reduce)').matches,lim=(v,a=0,b=
 let DIR=Math.min(screen.width,screen.height)<=500?'a/':'c/'
 const poco=navigator.connection&&(navigator.connection.saveData||/2g|3g/.test(navigator.connection.effectiveType))
 let PW=0,HO=0,W,H,meta=0,act=0,hecho=-1
-const carga=i=>new Promise(r=>{const m=new Image;m.onload=()=>{m.decode().catch(()=>{}).then(()=>{im[i]=m;hecho=-1;r()})};m.onerror=()=>{if(DIR==='a/'&&!im[0]){DIR='m/';carga(i).then(r)}else r()};m.src=DIR+String(i).padStart(3,'0')+(DIR==='a/'?'.avif':'.webp')+'?v=17'})
+const carga=i=>new Promise(r=>{const m=new Image;m.onload=()=>{m.decode().catch(()=>{}).then(()=>{im[i]=m;hecho=-1;r()})};m.onerror=()=>{if(DIR==='a/'&&!im[0]){DIR='m/';carga(i).then(r)}else r()};m.src=DIR+String(i).padStart(3,'0')+(DIR==='a/'?'.avif':'.webp')+'?v=18'})
 function medir(){const d=Math.min(devicePixelRatio||1,2);W=c.clientWidth;H=c.clientHeight;c.width=W*d;c.height=H*d;x.setTransform(d,0,0,d,0,0);x.imageSmoothingQuality='high';hecho=-1;PW=angosto()?0:$('hoja').offsetWidth;HO=$('suelo').offsetHeight;suelo()}
 function cerca(i){for(let d=0;d<N;d++){if(im[i-d])return i-d;if(im[i+d])return i+d}return -1}
 const angosto=()=>W<=760||W/H<1
@@ -88,13 +88,13 @@ let ex,ox,oy,llave=''
 function pinta(i,s){i=cerca(i);if(i<0)return;const ang=angosto(),v=lim((i-A+1)/(B-A)),fin=i>=A,pan=fin?1-tramo(s,1.32,1.47):0,z=tramo(s,1.53,1.86),k=i+'/'+pan.toFixed(4)+'/'+z.toFixed(4);if(hecho===i&&k===llave)return;hecho=i;llave=k
  let e,w,h
  if(ang){const e1=Math.max(W/1280,Math.min(Math.max(W/(1280*(W>600?.68:.5)),H*.5/720),(H-300)/720)),e2=quieto&&fin?Math.min(W/1280,(H-qy()-290)/720):Math.max(W/1280,Math.min(H*.64,H-210)/720);e=quieto?(fin?e2:e1):e1+(e2-e1)*v
-  w=1280*e;h=720*e;c.parentElement.style.setProperty('--alto',(fin&&quieto?H-qy()+20:h)+'px');const o1=lim(W/2-w*.68,W-w,0),o2=(W-w)*pan-95*e*(1-pan);ox=o1+(o2-o1)*v;if(fin&&quieto)ox=(W-w)/2;oy=fin&&quieto?qy():H-h;x.fillStyle='#0f1112';x.fillRect(0,0,W,H)}
+  w=1280*e;h=720*e;c.parentElement.style.setProperty('--alto',(fin&&quieto?H-qy()+20:h)+'px');const o1=lim(W/2-w*.68,W-w,0),o2=(W-w)*pan;ox=o1+(o2-o1)*v;if(fin&&quieto)ox=(W-w)/2;oy=fin&&quieto?qy():H-h;x.fillStyle='#0f1112';x.fillRect(0,0,W,H)}
  else{e=Math.max(W/1280,H/720);w=1280*e;h=720*e;ox=lim(W/2-w*(.68-.18*v),W-w,0);oy=(H-h)*(.6+.32*v);if(fin&&!quieto&&w-W>90)ox+=((W-w)*pan-ox)*v}
  // pantalla 4: la cámara avanza hasta el suelo, en el lugar que deja libre la hoja del pedido
  if(z){const aw=W-PW,e4=Math.max(aw/909.5,HO/720);e+=(e4-e)*z;ox+=(aw/2-783*e4-ox)*z;oy+=(HO-720*e4-oy)*z;w=1280*e;h=720*e;if(ang)c.parentElement.style.setProperty('--alto',H-oy+'px')}
  x.drawImage(im[i],ox,oy,w,h);ex=e;if(i>B-9&&i<C+9)ubica()}
 // productos de la escena 3: lugar del punto en el cuadro de 1280 x 720 (los dos últimos números, en el celular)
-const PRODS=[['andamios','Andamios',173,306,173,306],['porta-bultos','Porta bultos',878,372,878,376],['escaleras','Escaleras',300,402,322,408],['hormigoneras','Hormigoneras',640,362,612,372],['cajas-de-herramientas','Cajas de herramientas',446,650,505,645],['carretillas','Carretillas',1000,436,1010,440],['caballetes','Caballetes',787,341,784,338],['mas','Y más productos',868,238,868,238]]
+const PRODS=[['andamios','Andamios',84,281,84,281],['porta-bultos','Porta bultos',846,353,846,357],['escaleras','Escaleras',221,385,245,392],['hormigoneras','Hormigoneras',589,342,558,353],['cajas-de-herramientas','Cajas de herramientas',379,653,443,648],['carretillas','Carretillas',978,422,988,426],['caballetes','Caballetes',747,319,744,316],['mas','Y más productos',835,208,835,208]]
 const IZQ=['escaleras','caballetes','cajas-de-herramientas','carretillas']
 let CAT={}
 // sin mouse: el primer toque abre el cartel y el segundo entra
