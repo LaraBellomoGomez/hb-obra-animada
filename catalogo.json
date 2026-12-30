@@ -190,11 +190,11 @@
   "titulo": "Porta bultos",
   "modelos": [
    [
-    "Porta bulto común",
+    "Porta bulto abierto común",
     "Alto 1,20 m con zapata plana."
    ],
    [
-    "Porta bulto reforzado",
+    "Porta bulto abierto reforzado",
     "Alto 1,20 m, mayor sección de caño."
    ],
    [
@@ -206,12 +206,12 @@
     "Alto 1,30 m, cerrado y reforzado."
    ],
    [
-    "Porta bulto común neumático",
-    "Versión común con rueda neumática."
+    "Porta bulto abierto común neumático",
+    "Abierto común con rueda neumática."
    ],
    [
-    "Porta bulto reforzado neumático",
-    "Reforzado con rueda neumática."
+    "Porta bulto abierto reforzado neumático",
+    "Abierto reforzado con rueda neumática."
    ],
    [
     "Porta bulto cerrado común neumático",
